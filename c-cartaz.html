@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audição 16.01 · IPALPHA Música</title>
+<meta name="theme-color" content="#FCBE05">
+<style>
+@font-face { font-family: "Jakarta"; src: url("assets/PlusJakartaSans.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Tight"; src: url("assets/InterTight.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+:root {
+  --preto: #000; --amarelo: #FCBE05; --grafite: #393939; --gelo: #EEEEEA; --branco: #fff;
+  --tinta-suave: #3a2e00;
+  --sans: "Euclid Flex", "Jakarta", system-ui, sans-serif;
+  --grot: "Neue Haas Grotesk Display", "Tight", "Jakarta", system-ui, sans-serif;
+  --g: clamp(16px, 4.5vw, 56px);
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--amarelo); color: var(--preto); font: 500 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--preto); color: var(--amarelo); }
+.escuro ::selection { background: var(--amarelo); color: var(--preto); }
+:focus-visible { outline: 3px solid var(--preto); outline-offset: 3px; }
+.escuro :focus-visible { outline-color: var(--amarelo); }
+a { color: inherit; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--g); }
+
+.barra { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 22px; }
+.barra img { height: 30px; }
+.barra span { font-weight: 700; font-size: 14px; }
+
+/* cartaz */
+.cartaz { padding-bottom: clamp(40px, 6vw, 72px); position: relative; overflow: hidden; }
+.cartaz .rotulo { font-weight: 700; font-size: clamp(18px, 2.2vw, 24px); margin: clamp(24px, 5vw, 56px) 0 0; max-width: 22ch; line-height: 1.2; }
+.numero { font-family: var(--grot); font-weight: 900; letter-spacing: -0.06em; line-height: .78; font-size: clamp(7.5rem, 31vw, 27rem); margin: 8px 0 0 -0.04em; font-variant-numeric: tabular-nums; }
+.numero .p { color: var(--preto); }
+.sob { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; border-top: 3px solid var(--preto); padding-top: 18px; margin-top: clamp(16px, 2.5vw, 28px); }
+@media (max-width: 760px) { .sob { grid-template-columns: 1fr; gap: 10px; } }
+.sob p { margin: 0; font-weight: 600; font-size: 18px; line-height: 1.3; }
+.sob p small { display: block; font-weight: 500; font-size: 15px; color: var(--tinta-suave); }
+.alpha-cartaz { position: absolute; right: calc(var(--g) * -1); top: 70px; width: clamp(160px, 26vw, 360px); color: var(--preto); opacity: .08; pointer-events: none; }
+@media (max-width: 760px) { .alpha-cartaz { display: none; } }
+
+/* linha do tempo */
+.tempo { background: var(--preto); color: var(--branco); padding: clamp(56px, 8vw, 96px) 0; }
+.tempo h2, .rep h2, .levar h2 { font-family: var(--grot); font-weight: 800; letter-spacing: -0.04em; line-height: .9; font-size: clamp(2.6rem, 7vw, 5.2rem); margin: 0 0 clamp(32px, 5vw, 56px); }
+.tempo h2 span { color: var(--amarelo); }
+.trilho { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.trilho::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: rgba(255,255,255,.2); }
+@media (max-width: 860px) { .trilho { grid-template-columns: 1fr; gap: 28px; padding-left: 36px; } .trilho::before { left: 11px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; } }
+.trilho li { position: relative; padding-right: 24px; }
+.ponto { width: 24px; height: 24px; border-radius: 50%; background: var(--preto); box-shadow: inset 0 0 0 2px var(--amarelo); margin-bottom: 22px; position: relative; }
+@media (max-width: 860px) { .ponto { position: absolute; left: -36px; top: 2px; margin: 0; } }
+.trilho li:last-child .ponto { background: var(--amarelo); }
+.trilho h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+.trilho p { margin: 0 0 14px; color: #bdbdb7; font-size: 15.5px; max-width: 30ch; }
+.trilho a, .trilho .off { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: 15px; color: var(--amarelo); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+.trilho .off { opacity: .6; }
+.trilho a svg, .trilho .off svg { width: 14px; height: 14px; }
+.trilho .quando { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--amarelo); margin-bottom: 8px; }
+.regra-dia { margin-top: clamp(40px, 6vw, 64px); padding-top: 24px; border-top: 1px solid rgba(255,255,255,.16); display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media (max-width: 760px) { .regra-dia { grid-template-columns: 1fr; } }
+.regra-dia p { margin: 0; color: #bdbdb7; font-size: 15.5px; }
+.regra-dia b { display: block; color: var(--branco); font-size: 18px; margin-bottom: 4px; }
+
+/* repertório tipográfico */
+.rep { padding: clamp(56px, 8vw, 104px) 0; }
+.naipe { display: grid; grid-template-columns: 220px 1fr; gap: 24px; border-top: 3px solid var(--preto); padding: 20px 0 28px; }
+@media (max-width: 760px) { .naipe { grid-template-columns: 1fr; gap: 8px; } }
+.naipe h3 { margin: 4px 0 0; font-size: 15px; font-weight: 700; }
+.naipe h3 small { display: block; font-weight: 500; color: var(--tinta-suave); font-size: 14px; margin-top: 2px; }
+.titulos { list-style: none; margin: 0; padding: 0; }
+.titulos li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,.18); }
+.titulos li:last-child { border-bottom: 0; }
+.titulos li > span { font-family: var(--grot); font-weight: 800; font-size: clamp(28px, 5.2vw, 60px); letter-spacing: -0.04em; line-height: 1.02; }
+.ouvir { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--preto); color: var(--amarelo); font: 700 14px/1 var(--sans); border: 0; opacity: .3; cursor: not-allowed; }
+.ouvir svg { width: 14px; height: 14px; }
+@media (max-width: 560px) { .ouvir .txt { display: none; } .ouvir { padding: 0; width: 44px; justify-content: center; } }
+.nota { margin: 18px 0 0; font-size: 15px; color: var(--tinta-suave); }
+
+/* levar */
+.levar { background: var(--gelo); padding: clamp(56px, 8vw, 96px) 0; }
+.fone { display: flex; align-items: center; gap: clamp(16px, 3vw, 32px); background: var(--preto); color: var(--amarelo); border-radius: 24px; padding: clamp(24px, 4vw, 40px); margin-bottom: 40px; }
+.fone svg { width: clamp(56px, 9vw, 96px); height: auto; flex: none; }
+.fone b { display: block; font-family: var(--grot); font-weight: 800; letter-spacing: -0.04em; font-size: clamp(30px, 5.5vw, 60px); line-height: .95; }
+.fone span { color: #d9d9d3; font-size: 16px; }
+.tabela { width: 100%; border-collapse: collapse; }
+.tabela th, .tabela td { text-align: left; padding: 14px 16px 14px 0; border-top: 1px solid rgba(0,0,0,.14); vertical-align: top; }
+.tabela th { width: 200px; font-family: var(--grot); font-weight: 800; font-size: 24px; letter-spacing: -0.03em; }
+.tabela td { color: var(--grafite); }
+@media (max-width: 560px) { .tabela th, .tabela td { display: block; width: auto; } .tabela td { border-top: 0; padding-top: 0; } }
+
+footer { background: var(--preto); color: var(--branco); padding: 40px 0; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+footer img { height: 34px; filter: invert(1); }
+footer p { margin: 0; color: #a9a9a3; font-size: 14.5px; }
+</style>
+<style id="temas">
+html[data-tema=branco] body{background:#fff}
+html[data-tema=branco] .sob small,html[data-tema=branco] .naipe h3 small,html[data-tema=branco] .nota{color:#55554f}
+html[data-tema=branco] .alpha-cartaz{color:#FCBE05;opacity:1}
+html[data-tema=branco] .tempo{background:#fff;color:#000;border-top:1px solid #E2E2DC}
+html[data-tema=branco] .tempo h2 span{color:#000;text-decoration:underline;text-decoration-color:#FCBE05;text-decoration-thickness:.12em;text-underline-offset:.1em;}
+html[data-tema=branco] .trilho::before{background:#E2E2DC}
+html[data-tema=branco] .ponto{background:#fff;box-shadow:inset 0 0 0 2px #000}
+html[data-tema=branco] .trilho li:last-child .ponto{background:#FCBE05}
+html[data-tema=branco] .trilho p,html[data-tema=branco] .regra-dia p{color:#55554f}
+html[data-tema=branco] .regra-dia b,html[data-tema=branco] .trilho a,html[data-tema=branco] .trilho .off{color:#000}
+html[data-tema=branco] .trilho .quando{color:#000;background:#FCBE05;padding:2px 7px;border-radius:4px}
+html[data-tema=branco] .regra-dia{border-top-color:#E2E2DC}
+html[data-tema=branco] .rep{border-top:1px solid #E2E2DC}
+html[data-tema=branco] .titulos li{border-bottom-color:#E2E2DC}
+html[data-tema=branco] .tempo :focus-visible{outline-color:#000}
+html[data-tema=preto] body{background:#000;color:#fff}
+html[data-tema=preto] .barra img{filter:invert(1)}
+html[data-tema=preto] .numero,html[data-tema=preto] .numero .p{color:#FCBE05}
+html[data-tema=preto] .sob{border-top-color:#FCBE05}
+html[data-tema=preto] .sob small,html[data-tema=preto] .naipe h3 small,html[data-tema=preto] .nota{color:#B9B9B3}
+html[data-tema=preto] .alpha-cartaz{color:#FCBE05;opacity:.14}
+html[data-tema=preto] .tempo{border-top:1px solid rgba(255,255,255,.14)}
+html[data-tema=preto] .rep{border-top:1px solid rgba(255,255,255,.14)}
+html[data-tema=preto] .naipe{border-top-color:#fff}
+html[data-tema=preto] .titulos li{border-bottom-color:rgba(255,255,255,.16)}
+html[data-tema=preto] .ouvir{background:#FCBE05;color:#000}
+html[data-tema=preto] .levar{background:#111;color:#fff}
+html[data-tema=preto] .tabela th,html[data-tema=preto] .tabela td{border-top-color:rgba(255,255,255,.14)}
+html[data-tema=preto] .tabela td{color:#ccc}
+html[data-tema=preto] .fone{background:#FCBE05;color:#000}
+html[data-tema=preto] .fone span{color:#3a2e00}
+html[data-tema=preto] footer{border-top:1px solid rgba(255,255,255,.14)}
+html[data-tema=preto] ::selection{background:#FCBE05;color:#000}
+html[data-tema=preto] :focus-visible{outline-color:#FCBE05}
+html[data-tema=branco] .cartaz .wrap{position:relative;z-index:1}html[data-tema=branco] .alpha-cartaz{opacity:.55}
+</style>
+<script>(function(){var h=document.documentElement;function set(t){if(t&&t!=="original")h.dataset.tema=t;else delete h.dataset.tema;}try{set(new URLSearchParams(location.search).get("tema"));}catch(e){}addEventListener("message",function(e){if(e.data&&typeof e.data.tema==="string")set(e.data.tema);});})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="alpha" viewBox="0 0 688 521"><path fill="currentColor" fill-rule="evenodd" d="M38 118 17 164 8 192 3 217 0 247 0 276 3 308 6 316 8 331 25 379 50 423 78 455 99 472 125 488 152 500 199 513 235 515 239 517 283 513 328 500 364 483 389 468 427 435 445 469 466 493 495 510 526 519 589 519 639 505 679 489 687 484 651 358 647 357 633 363 600 372 579 374 574 371 566 361 560 348 533 259 569 174 630 39 645 1 471 0 469 1 459 24 437 86 435 86 400 53 373 35 352 24 314 10 278 2 253 0 217 2 194 6 143 23 128 30 99 48 70 73 53 94ZM243 148 264 147 285 150 302 158 316 168 332 184 352 212 365 237 375 265 357 303 331 338 311 357 301 364 287 371 273 375 248 375 233 372 215 365 194 350 182 338 168 319 163 309 155 280 155 250 158 240 158 233 166 209 186 181 207 162 224 153Z"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zm16 0a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="wrap barra">
+  <img src="assets/ipalpha-logotipo.svg" alt="IPALPHA igreja presbiteriana">
+  <span>Time de música · 2027</span>
+</header>
+
+<main>
+  <section class="cartaz" aria-labelledby="t-cartaz">
+    <svg class="alpha-cartaz" viewBox="0 0 688 521" aria-hidden="true"><use href="#alpha"/></svg>
+    <div class="wrap">
+      <p class="rotulo" id="t-cartaz">Audição para o time de música da IPALPHA</p>
+      <p class="numero" aria-label="16 de janeiro">16<span class="p">.</span>01</p>
+      <div class="sob">
+        <p>Sábado<small>Duas janelas de horário</small></p>
+        <p>Campus Tamboré<small>Leve seu próprio fone</small></p>
+        <p>Três músicas, uma sorteada<small>Prepare as três do seu naipe</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tempo escuro" aria-labelledby="t-tempo">
+    <div class="wrap">
+      <h2 id="t-tempo">Daqui até <span>lá.</span></h2>
+      <ol class="trilho">
+        <li><div class="ponto"></div><span class="quando">Agora</span><h3>Curso preparatório</h3><p>Aulas 100% online, no seu tempo.</p><a href="https://drive.google.com/drive/u/0/folders/1zczWDd__QkdoWDF5IaWWv2FWEajCjtH2" target="_blank" rel="noopener">Abrir as aulas <svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+        <li><div class="ponto"></div><span class="quando">Até 16.01</span><h3>Avaliação</h3><p>Obrigatória. Sem ela, você fica indisponível para servir em 2027.</p><a href="https://noteforms.com/forms/questionario-ipalpha-musica-2025-9f1i4t" target="_blank" rel="noopener">Responder <svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+        <li><div class="ponto"></div><span class="quando">Quanto antes</span><h3>Seu horário</h3><p>Escolha uma das duas janelas com seu nome completo.</p><span class="off">Escolher horário <svg aria-hidden="true"><use href="#i-seta"/></svg></span></li>
+        <li><div class="ponto"></div><span class="quando">16.01</span><h3>Audição</h3><p>Você toca ou canta a música sorteada com o VS e o metrônomo, de fone.</p><a href="#repertorio">Ver o repertório <svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+      </ol>
+      <div class="regra-dia">
+        <p><b>Sorteio na hora</b>Cada naipe tem três músicas. Sorteamos uma no dia, como num domingo normal.</p>
+        <p><b>Vocal canta tudo</b>A música sorteada, do começo ao fim: melodia nos versos e divisão nos refrões.</p>
+        <p><b>Clique no ouvido</b>Nos cultos usamos faixas pré-gravadas. Chegue acostumado com elas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rep" id="repertorio" aria-labelledby="t-rep">
+    <div class="wrap">
+      <h2 id="t-rep">Repertório.</h2>
+      <div class="naipe"><h3>Banda<small>Bateria, baixo, guitarra, teclado e violão</small></h3>
+        <ul class="titulos"><li><span>Casa do Senhor</span><button class="ouvir" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span class="txt">Em breve</span></button></li><li><span>O Grande Eu Sou</span><button class="ouvir" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span class="txt">Em breve</span></button></li><li><span>Provem e Vejam</span><button class="ouvir" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span class="txt">Em breve</span></button></li></ul></div>
+      <div class="naipe"><h3>Tenor<small>Vozes masculinas</small></h3>
+        <ul class="titulos"><li><span>Casa do Senhor</span><button class="ouvir" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span class="txt">Em breve</span></button></li><li><span>Deus Tanto Nos Amou</span><button class="ouvir" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span class="txt">Em breve</span></button></li><li><span>Santo</span><button class="ouvir" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span class="txt">Em breve</span></button></li></ul></div>
+      <div class="naipe"><h3>Soprano e contralto<small>Vozes femininas</small></h3>
+        <ul class="titulos"><li><span>Cantamos Aleluia</span><button class="ouvir" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span class="txt">Em breve</span></button></li><li><span>O Grande Eu Sou</span><button class="ouvir" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span class="txt">Em breve</span></button></li><li><span>Salvador Maravilhoso</span><button class="ouvir" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span class="txt">Em breve</span></button></li></ul></div>
+      <p class="nota">Referências, tracks por instrumento e voz, letras e MP3 para baixar entram aqui em breve.</p>
+    </div>
+  </section>
+
+  <section class="levar" aria-labelledby="t-levar">
+    <div class="wrap">
+      <h2 id="t-levar">O que levar.</h2>
+      <div class="fone"><svg aria-hidden="true"><use href="#i-fone"/></svg><div><b>Seu fone de ouvido.</b><span>Vale para todo mundo, inclusive para o vocal.</span></div></div>
+      <table class="tabela">
+        <tbody>
+          <tr><th scope="row">Bateria</th><td>Pratos e baquetas</td></tr>
+          <tr><th scope="row">Baixo</th><td>Baixo, simulador de amp, pedaleira ou pedais, palheta e cabos</td></tr>
+          <tr><th scope="row">Guitarra</th><td>Guitarra, simulador de amp, pedaleira ou pedais, palheta, capo e cabos</td></tr>
+          <tr><th scope="row">Violão</th><td>Violão, capo, palheta e cabos</td></tr>
+          <tr><th scope="row">Teclado</th><td>Teclado e cabos</td></tr>
+          <tr><th scope="row">Vocal</th><td>Só o fone</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Não temos amplificador e não fornecemos equipamento no local.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="escuro"><div class="wrap"><img src="assets/ipalpha-logotipo.svg" alt="IPALPHA igreja presbiteriana"><p>Time de música. Dúvidas, fale com a liderança do ministério.</p></div></footer>
+</body>
+</html>

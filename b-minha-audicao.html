@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha audição · IPALPHA Música</title>
+<meta name="theme-color" content="#000000">
+<style>
+@font-face { font-family: "Jakarta"; src: url("assets/PlusJakartaSans.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Tight"; src: url("assets/InterTight.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+:root {
+  --preto: #000; --amarelo: #FCBE05; --grafite: #393939; --gelo: #EEEEEA; --branco: #fff;
+  --suave: #5b5b57; --linha: rgba(0,0,0,.12);
+  --sans: "Euclid Flex", "Jakarta", system-ui, sans-serif;
+  --grot: "Neue Haas Grotesk Display", "Tight", "Jakarta", system-ui, sans-serif;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--gelo); color: var(--preto); font: 500 16.5px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--amarelo); color: var(--preto); }
+:focus-visible { outline: 3px solid var(--preto); outline-offset: 3px; border-radius: 4px; }
+a { color: inherit; text-underline-offset: .22em; }
+.layout { display: grid; grid-template-columns: 380px minmax(0, 1fr); min-height: 100vh; }
+@media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+/* coluna fixa */
+.lateral { background: var(--preto); color: var(--branco); padding: 32px 32px 28px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 28px; overflow: auto; }
+@media (max-width: 960px) { .lateral { position: static; height: auto; padding: 24px 16px 28px; } }
+.lateral .alpha { width: 46px; color: var(--amarelo); }
+.lateral h1 { font-family: var(--grot); font-weight: 800; font-size: clamp(44px, 9vw, 56px); line-height: .9; letter-spacing: -0.04em; margin: 0; }
+.lateral h1 span { color: var(--amarelo); display: block; }
+.data { display: flex; align-items: baseline; gap: 14px; border-top: 1px solid rgba(255,255,255,.16); padding-top: 18px; }
+.data b { font-family: var(--grot); font-weight: 800; font-size: 40px; letter-spacing: -0.03em; color: var(--amarelo); line-height: 1; font-variant-numeric: tabular-nums; }
+.data span { font-size: 14px; color: #c9c9c3; line-height: 1.35; }
+.progresso { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+@media (max-width: 960px) { .progresso { display: none; } }
+.progresso a { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: 10px 0; text-decoration: none; color: #c9c9c3; font-weight: 600; font-size: 15px; }
+.progresso a:hover { color: var(--branco); }
+.marca-passo { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3); font: 700 13px/1 var(--sans); color: var(--branco); transition: background-color .3s var(--ease), box-shadow .3s; }
+.marca-passo svg { width: 14px; height: 14px; display: none; }
+.feito .marca-passo { background: var(--amarelo); box-shadow: none; color: var(--preto); }
+.feito .marca-passo i { display: none; }
+.feito .marca-passo svg { display: block; }
+.feito { color: var(--branco) !important; }
+.conta { margin-top: auto; font-size: 13.5px; color: #9a9a95; }
+.conta b { color: var(--amarelo); font-variant-numeric: tabular-nums; }
+
+/* conteúdo */
+.conteudo { padding: 40px clamp(16px, 5vw, 72px) 80px; max-width: 900px; }
+@media (max-width: 960px) { .conteudo { padding-top: 28px; } }
+.funcao h2 { font-family: var(--grot); font-weight: 800; font-size: clamp(30px, 5vw, 44px); line-height: 1; letter-spacing: -0.035em; margin: 0 0 8px; }
+.funcao p { margin: 0 0 20px; color: var(--suave); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 700 15px/1 var(--sans); min-height: 46px; padding: 0 18px; border-radius: 999px; border: 0; cursor: pointer; background: var(--branco); color: var(--preto); box-shadow: inset 0 0 0 1.5px var(--linha); transition: background-color .2s, color .2s, transform .2s var(--ease); }
+.chip:hover { box-shadow: inset 0 0 0 1.5px var(--preto); }
+.chip[aria-pressed="true"] { background: var(--preto); color: var(--amarelo); box-shadow: none; }
+
+.passo { margin-top: 28px; background: var(--branco); border-radius: 20px; padding: clamp(20px, 3.5vw, 32px); box-shadow: 0 1px 2px rgba(0,0,0,.05); scroll-margin-top: 20px; }
+.passo-topo { display: flex; gap: 16px; align-items: flex-start; }
+.check { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: var(--gelo); color: var(--grafite); font: 800 16px/1 var(--grot); transition: background-color .3s var(--ease), color .3s; }
+.check svg { width: 18px; height: 18px; display: none; }
+.check:hover { background: #e2e2dd; }
+.passo.ok .check { background: var(--amarelo); color: var(--preto); }
+.passo.ok .check span { display: none; }
+.passo.ok .check svg { display: block; }
+.passo h3 { margin: 6px 0 6px; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; }
+.passo p { margin: 0; color: var(--suave); max-width: 60ch; }
+.passo-corpo { margin-left: 56px; margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 560px) { .passo-corpo { margin-left: 0; } }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 700 15px/1 var(--sans); text-decoration: none; background: var(--preto); color: var(--branco); transition: transform .2s var(--ease); }
+.btn:hover { transform: translateY(-1px); }
+.btn svg { width: 16px; height: 16px; }
+.btn.amarelo { background: var(--amarelo); color: var(--preto); }
+.btn[aria-disabled="true"] { opacity: .35; pointer-events: none; }
+.prazo { display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 999px; background: var(--gelo); font-weight: 700; font-size: 14px; }
+
+.musicas { list-style: none; margin: 0 0 0 56px; padding: 0; width: 100%; }
+@media (max-width: 560px) { .musicas { margin-left: 0; } }
+.musica { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--linha); }
+.musica .play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--preto); color: var(--amarelo); display: grid; place-items: center; opacity: .25; cursor: not-allowed; }
+.musica .play svg { width: 16px; height: 16px; margin-left: 2px; }
+.musica b { display: block; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.musica small { color: var(--suave); font-size: 13.5px; }
+.musica .dl { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--suave); opacity: .5; }
+.musica .dl svg { width: 15px; height: 15px; }
+.sorteio { margin: 16px 0 0 56px; font-size: 14.5px; color: var(--suave); display: flex; gap: 10px; align-items: center; }
+@media (max-width: 560px) { .sorteio { margin-left: 0; } }
+.sorteio svg { width: 20px; height: 20px; flex: none; color: var(--preto); }
+
+.bolsa { list-style: none; margin: 0 0 0 56px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 560px) { .bolsa { margin-left: 0; } }
+.bolsa li { padding: 9px 14px; border-radius: 999px; background: var(--gelo); font-weight: 600; font-size: 14.5px; }
+.bolsa li.fone { background: var(--amarelo); }
+.vazio { margin-left: 56px; color: var(--suave); font-size: 15px; }
+@media (max-width: 560px) { .vazio { margin-left: 0; } }
+.troca { animation: entra .5s var(--ease); }
+@keyframes entra { from { opacity: .3; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .troca { animation: none; } }
+.rodape { margin-top: 48px; display: flex; align-items: center; gap: 16px; color: var(--suave); font-size: 14px; }
+.rodape img { width: 120px; }
+</style>
+<style id="temas">
+html[data-tema=branco] body{background:#fff}
+html[data-tema=branco] .lateral{background:#fff;color:#000;border-right:1px solid #E2E2DC}
+html[data-tema=branco] .lateral h1 span{color:#000;text-decoration:underline;text-decoration-color:#FCBE05;text-decoration-thickness:.12em;text-underline-offset:.1em;}
+html[data-tema=branco] .data{border-top-color:#E2E2DC}
+html[data-tema=branco] .data b{color:#000}
+html[data-tema=branco] .data span,html[data-tema=branco] .progresso a,html[data-tema=branco] .conta{color:#55554f}
+html[data-tema=branco] .progresso a:hover,html[data-tema=branco] .conta b,html[data-tema=branco] .progresso a.feito{color:#000!important}
+html[data-tema=branco] .marca-passo{color:#000;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.3)}
+html[data-tema=branco] .passo{border:1px solid #E2E2DC;box-shadow:none}
+html[data-tema=branco] .chip{background:#fff}
+html[data-tema=amarelo] body{background:#FCBE05}
+html[data-tema=amarelo] .funcao p,html[data-tema=amarelo] .rodape{color:#3a2e00}
+html[data-tema=amarelo] .chip{box-shadow:none}
+html[data-tema=preto] body{background:#000;color:#fff}
+html[data-tema=preto] .lateral{border-right:1px solid rgba(255,255,255,.1)}
+html[data-tema=preto] .passo{background:#141414;box-shadow:none}
+html[data-tema=preto] .passo p,html[data-tema=preto] .funcao p,html[data-tema=preto] .musica small,html[data-tema=preto] .musica .dl,html[data-tema=preto] .sorteio,html[data-tema=preto] .vazio,html[data-tema=preto] .rodape{color:#B9B9B3}
+html[data-tema=preto] .check{background:#2a2a2a;color:#fff}
+html[data-tema=preto] .chip{background:#141414;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+html[data-tema=preto] .chip[aria-pressed=true]{background:#FCBE05;color:#000;box-shadow:none}
+html[data-tema=preto] .btn{background:#FCBE05;color:#000}
+html[data-tema=preto] .prazo,html[data-tema=preto] .bolsa li{background:#2a2a2a;color:#fff}
+html[data-tema=preto] .bolsa li.fone{background:#FCBE05;color:#000}
+html[data-tema=preto] .musica{border-color:rgba(255,255,255,.12)}
+html[data-tema=preto] .musica .play{background:#FCBE05;color:#000}
+html[data-tema=preto] .sorteio svg{color:#fff}
+html[data-tema=preto] .rodape img{filter:invert(1)}
+html[data-tema=preto] :focus-visible{outline-color:#FCBE05}
+</style>
+<script>(function(){var h=document.documentElement;function set(t){if(t&&t!=="original")h.dataset.tema=t;else delete h.dataset.tema;}try{set(new URLSearchParams(location.search).get("tema"));}catch(e){}addEventListener("message",function(e){if(e.data&&typeof e.data.tema==="string")set(e.data.tema);});})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="alpha" viewBox="0 0 688 521"><path fill="currentColor" fill-rule="evenodd" d="M38 118 17 164 8 192 3 217 0 247 0 276 3 308 6 316 8 331 25 379 50 423 78 455 99 472 125 488 152 500 199 513 235 515 239 517 283 513 328 500 364 483 389 468 427 435 445 469 466 493 495 510 526 519 589 519 639 505 679 489 687 484 651 358 647 357 633 363 600 372 579 374 574 371 566 361 560 348 533 259 569 174 630 39 645 1 471 0 469 1 459 24 437 86 435 86 400 53 373 35 352 24 314 10 278 2 253 0 217 2 194 6 143 23 128 30 99 48 70 73 53 94ZM243 148 264 147 285 150 302 158 316 168 332 184 352 212 365 237 375 265 357 303 331 338 311 357 301 364 287 371 273 375 248 375 233 372 215 365 194 350 182 338 168 319 163 309 155 280 155 250 158 240 158 233 166 209 186 181 207 162 224 153Z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sorteio" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+</svg>
+
+<div class="layout">
+  <aside class="lateral">
+    <svg class="alpha" viewBox="0 0 688 521" aria-hidden="true"><use href="#alpha"/></svg>
+    <h1>Sua audição <span>no time de música.</span></h1>
+    <div class="data"><b>16.01</b><span>Sábado, Campus Tamboré.<br>Duas janelas de horário.</span></div>
+    <ol class="progresso" aria-label="Seu progresso">
+      <li><a href="#p1"><span class="marca-passo"><i>1</i><svg aria-hidden="true"><use href="#i-ok"/></svg></span>Curso preparatório</a></li>
+      <li><a href="#p2"><span class="marca-passo"><i>2</i><svg aria-hidden="true"><use href="#i-ok"/></svg></span>Avaliação</a></li>
+      <li><a href="#p3"><span class="marca-passo"><i>3</i><svg aria-hidden="true"><use href="#i-ok"/></svg></span>Horário</a></li>
+      <li><a href="#p4"><span class="marca-passo"><i>4</i><svg aria-hidden="true"><use href="#i-ok"/></svg></span>Músicas</a></li>
+      <li><a href="#p5"><span class="marca-passo"><i>5</i><svg aria-hidden="true"><use href="#i-ok"/></svg></span>O que levar</a></li>
+    </ol>
+    <p class="conta"><b id="feitos">0 de 5</b> passos marcados. Fica salvo só neste aparelho.</p>
+  </aside>
+
+  <main class="conteudo">
+    <section class="funcao" aria-labelledby="t-funcao">
+      <h2 id="t-funcao">Qual é a sua função?</h2>
+      <p>Escolha e a página mostra só as suas músicas e o que você precisa levar.</p>
+      <div class="chips" role="group" aria-label="Função">
+        <button class="chip" type="button" data-f="bateria">Bateria</button>
+        <button class="chip" type="button" data-f="baixo">Baixo</button>
+        <button class="chip" type="button" data-f="guitarra">Guitarra</button>
+        <button class="chip" type="button" data-f="teclado">Teclado</button>
+        <button class="chip" type="button" data-f="violao">Violão</button>
+        <button class="chip" type="button" data-f="tenor">Tenor</button>
+        <button class="chip" type="button" data-f="soprano">Soprano</button>
+        <button class="chip" type="button" data-f="contralto">Contralto</button>
+      </div>
+    </section>
+
+    <section class="passo" id="p1" data-passo="1">
+      <div class="passo-topo">
+        <button class="check" type="button" aria-pressed="false" aria-label="Marcar curso como feito"><span>1</span><svg aria-hidden="true"><use href="#i-ok"/></svg></button>
+        <div><h3>Assista ao curso preparatório</h3><p>São aulas 100% online, para assistir no seu tempo.</p></div>
+      </div>
+      <div class="passo-corpo"><a class="btn" href="https://drive.google.com/drive/u/0/folders/1zczWDd__QkdoWDF5IaWWv2FWEajCjtH2" target="_blank" rel="noopener">Abrir as aulas <svg aria-hidden="true"><use href="#i-seta"/></svg></a></div>
+    </section>
+
+    <section class="passo" id="p2" data-passo="2">
+      <div class="passo-topo">
+        <button class="check" type="button" aria-pressed="false" aria-label="Marcar avaliação como feita"><span>2</span><svg aria-hidden="true"><use href="#i-ok"/></svg></button>
+        <div><h3>Responda a avaliação</h3><p>É obrigatória. Quem não fizer fica indisponível para servir em 2027.</p></div>
+      </div>
+      <div class="passo-corpo"><a class="btn" href="https://noteforms.com/forms/questionario-ipalpha-musica-2025-9f1i4t" target="_blank" rel="noopener">Responder <svg aria-hidden="true"><use href="#i-seta"/></svg></a><span class="prazo">Até o dia da audição</span></div>
+    </section>
+
+    <section class="passo" id="p3" data-passo="3">
+      <div class="passo-topo">
+        <button class="check" type="button" aria-pressed="false" aria-label="Marcar horário como escolhido"><span>3</span><svg aria-hidden="true"><use href="#i-ok"/></svg></button>
+        <div><h3>Escolha seu horário</h3><p>Há duas janelas no dia 16. Informe seu nome completo e o horário que você prefere.</p></div>
+      </div>
+      <div class="passo-corpo"><a class="btn" href="#" aria-disabled="true">Escolher horário <svg aria-hidden="true"><use href="#i-seta"/></svg></a></div>
+    </section>
+
+    <section class="passo" id="p4" data-passo="4">
+      <div class="passo-topo">
+        <button class="check" type="button" aria-pressed="false" aria-label="Marcar músicas como ensaiadas"><span>4</span><svg aria-hidden="true"><use href="#i-ok"/></svg></button>
+        <div><h3 id="t-musicas">Ensaie as suas músicas</h3><p>Ensaie com o VS e o metrônomo, sempre de fone.</p></div>
+      </div>
+      <div class="passo-corpo" id="musicas"></div>
+    </section>
+
+    <section class="passo" id="p5" data-passo="5">
+      <div class="passo-topo">
+        <button class="check" type="button" aria-pressed="false" aria-label="Marcar mochila como pronta"><span>5</span><svg aria-hidden="true"><use href="#i-ok"/></svg></button>
+        <div><h3>Separe o que levar</h3><p>Não fornecemos equipamento no local e não temos amplificador.</p></div>
+      </div>
+      <div class="passo-corpo" id="bolsa"></div>
+    </section>
+
+    <footer class="rodape"><img src="assets/ipalpha-logotipo.svg" alt="IPALPHA igreja presbiteriana"><span>Time de música</span></footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var banda = ["Casa do Senhor", "O Grande Eu Sou", "Provem e Vejam"];
+  var dados = {
+    bateria:   { nome: "bateria",   m: banda, leva: ["Pratos", "Baquetas"] },
+    baixo:     { nome: "baixo",     m: banda, leva: ["Baixo", "Simulador de amp", "Pedaleira ou pedais", "Palheta", "Cabos"] },
+    guitarra:  { nome: "guitarra",  m: banda, leva: ["Guitarra", "Simulador de amp", "Pedaleira ou pedais", "Palheta", "Capo", "Cabos"] },
+    teclado:   { nome: "teclado",   m: banda, leva: ["Teclado", "Cabos"] },
+    violao:    { nome: "violão",    m: banda, leva: ["Violão", "Capo", "Palheta", "Cabos"] },
+    tenor:     { nome: "tenor",     m: ["Casa do Senhor", "Deus Tanto Nos Amou", "Santo"], leva: [] },
+    soprano:   { nome: "soprano",   m: ["Cantamos Aleluia", "O Grande Eu Sou", "Salvador Maravilhoso"], leva: [] },
+    contralto: { nome: "contralto", m: ["Cantamos Aleluia", "O Grande Eu Sou", "Salvador Maravilhoso"], leva: [] }
+  };
+  var musicas = document.getElementById("musicas"), bolsa = document.getElementById("bolsa");
+  function guarda(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function le(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function vazio() {
+    musicas.innerHTML = '<p class="vazio">Escolha sua função lá em cima para ver as três músicas.</p>';
+    bolsa.innerHTML = '<p class="vazio">Escolha sua função para ver a sua lista.</p>';
+  }
+  function mostra(f) {
+    var d = dados[f];
+    document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.f === f); });
+    var ul = document.createElement("ul"); ul.className = "musicas troca";
+    d.m.forEach(function (nome) {
+      var li = document.createElement("li"); li.className = "musica";
+      li.innerHTML = '<button class="play" type="button" disabled aria-label="Ouvir (áudio em breve)"><svg aria-hidden="true"><use href="#i-play"/></svg></button><div><b></b><small>Referência e track de ' + d.nome + ' · em breve</small></div><span class="dl"><svg aria-hidden="true"><use href="#i-baixar"/></svg>MP3</span>';
+      li.querySelector("b").textContent = nome; ul.appendChild(li);
+    });
+    musicas.innerHTML = ""; musicas.appendChild(ul);
+    var s = document.createElement("p"); s.className = "sorteio troca";
+    s.innerHTML = '<svg aria-hidden="true"><use href="#i-sorteio"/></svg>' + (["tenor","soprano","contralto"].indexOf(f) > -1 ? "Uma delas é sorteada na hora, e você canta a música inteira." : "Uma delas é sorteada na hora.");
+    musicas.appendChild(s);
+    var lb = document.createElement("ul"); lb.className = "bolsa troca";
+    d.leva.concat(["Fone de ouvido"]).forEach(function (t) { var li = document.createElement("li"); li.textContent = t; if (t === "Fone de ouvido") li.className = "fone"; lb.appendChild(li); });
+    bolsa.innerHTML = ""; bolsa.appendChild(lb);
+    guarda("ipalpha-funcao", f);
+  }
+  document.querySelectorAll(".chip").forEach(function (c) { c.addEventListener("click", function () { mostra(c.dataset.f); }); });
+  var salva = le("ipalpha-funcao"); if (salva && dados[salva]) mostra(salva); else vazio();
+
+  var links = document.querySelectorAll(".progresso a");
+  function conta() {
+    var n = 0;
+    document.querySelectorAll(".passo").forEach(function (p, i) { var ok = p.classList.contains("ok"); if (ok) n++; links[i].classList.toggle("feito", ok); });
+    document.getElementById("feitos").textContent = n + " de 5";
+  }
+  document.querySelectorAll(".passo").forEach(function (p) {
+    var b = p.querySelector(".check"), k = "ipalpha-passo-" + p.dataset.passo;
+    if (le(k) === "1") { p.classList.add("ok"); b.setAttribute("aria-pressed", "true"); }
+    b.addEventListener("click", function () {
+      var ok = p.classList.toggle("ok"); b.setAttribute("aria-pressed", ok); guarda(k, ok ? "1" : "0"); conta();
+    });
+  });
+  conta();
+})();
+</script>
+</body>
+</html>
