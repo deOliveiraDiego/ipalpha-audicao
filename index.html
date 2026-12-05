@@ -176,7 +176,7 @@ section { scroll-margin-top: 72px; }
 .campo input:focus, .campo select:focus { outline: none; border-color: var(--preto); box-shadow: 0 0 0 3px rgba(252,190,5,.6); }
 .campo [aria-invalid="true"] { border-color: #B3261E; }
 fieldset.campo { border: 0; margin: 0; padding: 0; }
-.janelas { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.janelas { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
 .janelas label { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid rgba(0,0,0,.25); background: var(--branco); cursor: pointer; font-weight: 600; font-size: 15px; }
 .janelas input { accent-color: var(--preto); width: 18px; height: 18px; }
 .janelas label:has(input:checked) { border-color: var(--preto); box-shadow: inset 0 0 0 1px var(--preto); }
@@ -312,7 +312,7 @@ html[data-tema=preto] .amarelo :focus-visible,html[data-tema=preto] .claro :focu
         <div class="quando">
           <b>16.01</b>
           <span>Sábado · Campus Tamboré</span>
-          <small>Duas janelas, manhã e tarde. Você escolhe a sua.</small>
+          <small>Manhã (8h às 11h) ou tarde (14h às 17h). Você escolhe.</small>
         </div>
         <div class="acoes">
           <a class="btn btn-primario" href="#passos">Ver o passo a passo <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
@@ -341,7 +341,7 @@ html[data-tema=preto] .amarelo :focus-visible,html[data-tema=preto] .claro :focu
         <li>
           <span class="n">3</span>
           <h3>Escolha seu horário</h3>
-          <p>Teremos duas janelas no dia 16, manhã e tarde. Preencha com seu nome completo e o período que prefere.</p>
+          <p>Teremos duas janelas no dia 16: manhã (8h às 11h) e tarde (14h às 17h). Preencha com seu nome completo e o período que prefere.</p>
           <div class="links"><a class="seta" href="#inscricao">Escolher horário <svg aria-hidden="true"><use href="#i-seta"/></svg></a></div>
         </li>
         <li>
@@ -357,7 +357,7 @@ html[data-tema=preto] .amarelo :focus-visible,html[data-tema=preto] .claro :focu
   <section class="secao claro" id="inscricao" aria-labelledby="t-insc">
     <div class="wrap">
       <h2 class="titulo" id="t-insc">Escolha <em>seu horário.</em></h2>
-      <p class="texto">Duas janelas no sábado, 16 de janeiro, no Campus Tamboré: manhã e tarde. Preencha uma vez por pessoa. O retorno da audição chega pelo e-mail que você informar.</p>
+      <p class="texto">Duas janelas no sábado, 16 de janeiro, no Campus Tamboré: manhã, das 8h às 11h, e tarde, das 14h às 17h. Preencha uma vez por pessoa. O retorno da audição chega pelo e-mail que você informar.</p>
       <form class="form" id="form-insc" novalidate>
         <div class="campo largo"><label for="f-nome">Nome completo</label><input id="f-nome" name="nome" autocomplete="name" required maxlength="120"></div>
         <div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
@@ -370,8 +370,9 @@ html[data-tema=preto] .amarelo :focus-visible,html[data-tema=preto] .claro :focu
           </select></div>
         <fieldset class="campo largo"><legend>Janela preferida</legend>
           <div class="janelas">
-            <label><input type="radio" name="janela" value="Manhã" required> Manhã</label>
-            <label><input type="radio" name="janela" value="Tarde"> Tarde</label>
+            <label><input type="radio" name="janela" value="Manhã · 8h às 11h" required> Manhã · 8h às 11h</label>
+            <label><input type="radio" name="janela" value="Tarde · 14h às 17h"> Tarde · 14h às 17h</label>
+            <label><input type="radio" name="janela" value="Preciso de outra data"> Preciso de outra data</label>
           </div></fieldset>
         <div class="hp" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" name="site" tabindex="-1" autocomplete="off"></div>
         <div class="acoes-form"><button class="btn btn-primario" type="submit">Enviar inscrição <svg aria-hidden="true"><use href="#i-seta"/></svg></button></div>
